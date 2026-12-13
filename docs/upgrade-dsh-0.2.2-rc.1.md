@@ -166,7 +166,7 @@ A 略过；B 照做；C.1 可选。到此即可正常使用。
        - id: llm-pi-ai
          name: ./node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js
    ```
-   （`config` 条目放在 insert 之后，会正确落到新行）。本仓库 `dsh-plugins/docs` 同机脚本见回滚包。
+   （`config` 条目放在 insert 之后，会正确落到新行）。切换/回滚脚本在升级完成并稳定后已清理，写法以本节为准。
 2. **provider-aliases**：必须按 0.3.0 重建（上游适配器变 154,801B 且新增第二入口 `lib/provider-row.js`；
    `tools/sync.mjs` 已升级为双入口，运行时产物 commit `c6d9a91`）。
 3. **闸门**：`engines.dsh: ^0.2.x` 会脱糖为 `<0.3.0-0` 而被拒；本地插件统一改为 `>=0.2.2-rc.1`
