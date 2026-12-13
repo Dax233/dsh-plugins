@@ -149,3 +149,33 @@ A 略过；B 照做；C.1 可选。到此即可正常使用。
 - `research/provider-aliases-022-sync-2026-11-06.md`（适配器预生成/权威化）
 - `research/update-022-playbook-2026-11-06.md`（本指南的操作底稿）
 - GitHub：`dsh-provider-aliases@88b9e8a`（0.2.2 适配器）、`dsh-session-bridge@be5e120`（0.9.0）、索引 `dsh-plugins` 全程同步
+
+---
+
+## 9. 增量：0.2.2-rc.5 → 0.3.0-rc.1（2026-12-13 主设备实测，major 升级）
+
+0.3.0 是 major：Cordis 4.2、Session 职责拆分（弃用 `Session.create`）、工具执行器改 Native/PTC 注册表、
+前端插件包标准化（React 19）、`apply_patch`、PTC 持久 REPL、Office `document_*` 等。**升级前必须处理**：
+
+1. **同名覆盖包失效**：0.3.0 起 bundle 行加载「自己的 dependencies」里的包，`dsh-base` 声明了 `dsh-llm-pi-ai`，
+   profile 里同名 link 副本不再接管。迁移法（官方）：profile `cordis.patch.yml` 中禁用原行并按路径插入：
+   ```yaml
+   - id: llm-pi-ai
+     disabled: true
+   - insert:
+       - id: llm-pi-ai
+         name: ./node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js
+   ```
+   （`config` 条目放在 insert 之后，会正确落到新行）。本仓库 `dsh-plugins/docs` 同机脚本见回滚包。
+2. **provider-aliases**：必须按 0.3.0 重建（上游适配器变 154,801B 且新增第二入口 `lib/provider-row.js`；
+   `tools/sync.mjs` 已升级为双入口，运行时产物 commit `c6d9a91`）。
+3. **闸门**：`engines.dsh: ^0.2.x` 会脱糖为 `<0.3.0-0` 而被拒；本地插件统一改为 `>=0.2.2-rc.1`
+   （anthropic-skills 1.1.2 / delete-guard 0.2.1 / preset-hotswitch 0.1.1 / red 1.0.1）。
+4. **无 0.3.0 版的 npm 插件**（edit-turn / rerun-turn）：加 profile `compatibility.json` 豁免：
+   ```json
+   { "dsh-edit-turn@0.6.2": ["0.3.0-rc.1"], "dsh-rerun-turn@0.3.0": ["0.3.0-rc.1"] }
+   ```
+5. **`run_code` 依赖 preset**：0.3.0 的 `standard` preset 没有 `tool-registry-ptc`，需要 `selectedDefault: ptc`。
+6. **bundles**：`tool-worktree` 与 forge bundle 会插入同 id 行，二选一（保留 forge 则删 tool-worktree）。
+7. **Node**：新安装包自带 24.22.3（满足最低要求）；`~/.dsh/dsh-runtimes` 的旧 node 24.21.0 仅供旧 CLI。
+8. 回滚注意：0.3.0 会话格式/schedule 与 0.2.x 不保证双向；回滚前保留 rc.5 安装包与 profile 快照。
