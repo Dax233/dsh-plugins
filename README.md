@@ -13,17 +13,19 @@ DeepSeek Harness（DSH）插件目录。每个插件维护在独立仓库中；�
 | [Sidebar UX](https://github.com/Dax233/dsh-sidebar-ux) | 侧边栏增强（0.1.0）：右键会话/工作区行直接打开官方「…」菜单（复用宿主菜单，不复制），工作区菜单追加「在文件资源管理器中打开」（走宿主 `session.openWorkspacePath`），把会话拖进输入框插入真正的会话引用 chip（走官方 `insertReference` 通道，非裸文本） | `dsh plugin --profile desktop add github:Dax233/dsh-sidebar-ux` |
 | [Chrome Bridge](https://github.com/Dax233/dsh-chrome-bridge) | 控制真实 Chrome（0.1.36）：后台标签、DSH Agent 标签组 ACL、UIA refs、动作回执、console/network 日志、iframe 观测与点击；CDP 视口/配色仿真、fullPage/clip/元素截图、networkIdle best-effort（忽略长连接类型）、命令串行化；`status` 带扩展侧窗口/标签组真实状态并提供 `windowState`（disconnected/unknown/windowless/no-agent-group/ready）、`usableWindows`、`lastError` 与对应 hint（关窗后不再误报可用）；无窗口 `newTab` 自建 focused 窗口并把标签入组（Chrome 156 `focused:false` 窗口分组怪癖已重试修复），空 tabs 自动重试并给 worker 陈旧诊断；标签组实时查询复用、同窗口重复组合并、关窗 saved group 风险回执 ；closed shadow DOM 可定位（snapshot 影子救援 + `find` 结构检索返回 rect/ref，screenshot/upload/type 走 backendNodeId 兜底）；`chrome detachAll` + **turn 收尾自动 detach**（最后一个运行中的 turn 结束后清掉 chrome.debugger 会话，调试提示条不跨轮残留；`DSH_CHROME_BRIDGE_AUTO_DETACH=0` 可关，Host 断连时扩展也自行 detach） | `dsh plugin --profile desktop add github:Dax233/dsh-chrome-bridge` |
 | [Codex Bridge](https://github.com/Dax233/dsh-codex-bridge) | 桥接本机 Codex：线程清单 / 转录取读 / 无头投递任务 / goal 与活性监测（可对停滞线程补"继续"）；仓库另带离线 watch 告警脚本 | `dsh plugin --profile desktop add github:Dax233/dsh-codex-bridge` |
-| [Delete Guard](https://github.com/Dax233/dsh-delete-guard) | 删除指令守卫（0.2.0）：shell 命令里出现删除动词时必须是唯一且顶层的单条语句；串联、管道、嵌套、`cmd /c`、`iex` 拒绝；`run_code` 内文件删除与 `node -e`/`python -c` 等解释器包装同样拦截 | `dsh plugin --profile desktop add github:Dax233/dsh-delete-guard` |
+| [Delete Guard](https://github.com/Dax233/dsh-delete-guard) | 删除指令守卫（0.2.1）：shell 命令里出现删除动词时必须是唯一且顶层的单条语句；串联、管道、嵌套、`cmd /c`、`iex` 拒绝；`run_code` 内文件删除与 `node -e`/`python -c` 等解释器包装同样拦截 | `dsh plugin --profile desktop add github:Dax233/dsh-delete-guard` |
 | [Provider Aliases](https://github.com/Dax233/dsh-provider-aliases) | 模型目录别名：一个内置 provider 目录挂多条凭据路由（多 OpenCode Go 套餐等），附「模型别名」设置面板，每条路由独立 Key 与思维档位 | `dsh plugin --profile desktop add github:Dax233/dsh-provider-aliases` |
-| [Session Bridge (fork)](https://github.com/Dax233/dsh-session-bridge) | 跨工作区会话桥 fork（上游 MIT，0.8.1）：按标题/工作区查找、读取任意会话，新增 `session_search_global` 全库正文检索；resume 会补齐模型路由（避免 `{{model}}` 装配错误，Cordis-safe）；工具面可切换（当前开放建会话/发消息/监控/归档等写操作），bundle patch 开启持久化全文索引 | `dsh plugin --profile desktop add github:Dax233/dsh-session-bridge` |
+| [Session Bridge (fork)](https://github.com/Dax233/dsh-session-bridge) | 跨工作区会话桥 fork（上游 MIT，0.9.2，已适配 DSH 0.3.0-rc.1）：按标题/工作区查找、读取任意会话，新增 `session_search_global` 全库正文检索；resume 会补齐模型路由（避免 `{{model}}` 装配错误，Cordis-safe）；工具面可切换（当前开放建会话/发消息/监控/归档等写操作），bundle patch 开启持久化全文索引 | `dsh plugin --profile desktop add github:Dax233/dsh-session-bridge` |
 | [Swarm](https://github.com/Dax233/dsh-swarm) | 多代理蜂群协作（`/swarm` 技能手势）：共享消息看板四工具（`swarm` / `post_message` / `read_board` / `swarm_wait`）、自动拉起并绑定 DSH 子代理、右侧栏实时 **Swarm 看板**（生命周期遥测、@ 提及唤醒）；已实测 DSH **0.3.0-rc.1** | `dsh plugin --profile desktop add github:Dax233/dsh-swarm` |
 | [Teamwork](https://github.com/Dax233/dsh-teamwork) | `/teamwork` 团队委托树编排 + 右侧栏实时 **Teamwork 委托树**面板（零额外端口、零后台轮询、按需同源加载），节点点击直达子会话；已实测 DSH **0.3.0-rc.1** | `dsh plugin --profile desktop add github:Dax233/dsh-teamwork` |
 | [Boost](https://github.com/Dax233/dsh-boost) | `/boost` 多轮子代理编排技能手势（调研 → 编码 → 验证 → 汇报），纪律化门禁 + 技能幂等自安装，零端口/零面板；已实测 DSH **0.3.0-rc.1** | `dsh plugin --profile desktop add github:Dax233/dsh-boost` |
 | [Preset Hotswitch](https://github.com/Dax233/dsh-preset-hotswitch) | 会话内热切换 Agent 预设：绕过官方「仅空白会话可切换」限制（`agentPresets.recompose` + `agent-preset/selected`），下一请求生效、重启保持 | `dsh plugin --profile desktop add github:Dax233/dsh-preset-hotswitch` |
 
+> **DSH 0.3.0 注意**：0.3.0 起 `dsh-base` 在依赖里声明了 `@deepseek-ai/dsh-llm-pi-ai`，Provider Aliases 的同名覆盖包不再自动接管，需要在 profile 的 `cordis.patch.yml` 里禁用原行并按路径插入一份；迁移写法见 [升级文档](docs/upgrade-dsh-0.2.2-rc.1.md#9-增量022-rc5--030-rc1)。其余插件在 0.3.0-rc.1 下已逐个实测。
+
 ## 安装
 
-前置：DSH Desktop 带插件管理器（0.2.x），Windows 10/11。
+前置：DSH Desktop 带插件管理器（0.2.2-rc.1 及之后，含 0.3.x），Windows 10/11。
 
 ```sh
 dsh plugin --profile desktop add github:Dax233/dsh-outbound-proxy
