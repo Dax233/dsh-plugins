@@ -46,6 +46,18 @@ dsh plugin --profile desktop add github:Dax233/dsh-boost
 
 也可以直接在插件页添加对应 GitHub 地址；安装后重启 DSH Desktop。
 
+### 安装自检
+
+换机、批量升级或升级 DSH 之后，可先校验当前 profile 的安装副本（依赖 → 包名/版本/入口/`cordis.patch.yml`/bundle 清单/`engines.dsh` 门禁，含 `compatibility.json` 豁免），无需启动 DSH：
+
+```sh
+node tools/verify-installed.mjs               # 默认 desktop profile + G:\programs\DSH
+node tools/verify-installed.mjs --json        # 机器可读输出
+node tools/verify-installed.mjs --profile <dir> --asar <app.asar>
+```
+
+退出码 `0` = 全部通过；`FAIL` 行会指出缺失的副本或未满足的门禁，`WARN` 是「已安装但未启用」这类提示。
+
 ### Chrome Bridge 额外步骤
 
 下载现成扩展包：[chrome-bridge 最新 Release](https://github.com/Dax233/dsh-chrome-bridge/releases/latest) 的 `dsh-chrome-bridge-v*.zip`，解压后在 `chrome://extensions` 开启开发者模式并 **加载已解压的扩展程序**。
