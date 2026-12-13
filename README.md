@@ -16,6 +16,9 @@ DeepSeek Harness（DSH）插件目录。每个插件维护在独立仓库中；�
 | [Delete Guard](https://github.com/Dax233/dsh-delete-guard) | 删除指令守卫（0.2.0）：shell 命令里出现删除动词时必须是唯一且顶层的单条语句；串联、管道、嵌套、`cmd /c`、`iex` 拒绝；`run_code` 内文件删除与 `node -e`/`python -c` 等解释器包装同样拦截 | `dsh plugin --profile desktop add github:Dax233/dsh-delete-guard` |
 | [Provider Aliases](https://github.com/Dax233/dsh-provider-aliases) | 模型目录别名：一个内置 provider 目录挂多条凭据路由（多 OpenCode Go 套餐等），附「模型别名」设置面板，每条路由独立 Key 与思维档位 | `dsh plugin --profile desktop add github:Dax233/dsh-provider-aliases` |
 | [Session Bridge (fork)](https://github.com/Dax233/dsh-session-bridge) | 跨工作区会话桥 fork（上游 MIT，0.8.1）：按标题/工作区查找、读取任意会话，新增 `session_search_global` 全库正文检索；resume 会补齐模型路由（避免 `{{model}}` 装配错误，Cordis-safe）；工具面可切换（当前开放建会话/发消息/监控/归档等写操作），bundle patch 开启持久化全文索引 | `dsh plugin --profile desktop add github:Dax233/dsh-session-bridge` |
+| [Swarm](https://github.com/Dax233/dsh-swarm) | 多代理蜂群协作（`/swarm` 技能手势）：共享消息看板四工具（`swarm` / `post_message` / `read_board` / `swarm_wait`）、自动拉起并绑定 DSH 子代理、右侧栏实时 **Swarm 看板**（生命周期遥测、@ 提及唤醒）；已实测 DSH **0.3.0-rc.1** | `dsh plugin --profile desktop add github:Dax233/dsh-swarm` |
+| [Teamwork](https://github.com/Dax233/dsh-teamwork) | `/teamwork` 团队委托树编排 + 右侧栏实时 **Teamwork 委托树**面板（零额外端口、零后台轮询、按需同源加载），节点点击直达子会话；已实测 DSH **0.3.0-rc.1** | `dsh plugin --profile desktop add github:Dax233/dsh-teamwork` |
+| [Boost](https://github.com/Dax233/dsh-boost) | `/boost` 多轮子代理编排技能手势（调研 → 编码 → 验证 → 汇报），纪律化门禁 + 技能幂等自安装，零端口/零面板；已实测 DSH **0.3.0-rc.1** | `dsh plugin --profile desktop add github:Dax233/dsh-boost` |
 | [Preset Hotswitch](https://github.com/Dax233/dsh-preset-hotswitch) | 会话内热切换 Agent 预设：绕过官方「仅空白会话可切换」限制（`agentPresets.recompose` + `agent-preset/selected`），下一请求生效、重启保持 | `dsh plugin --profile desktop add github:Dax233/dsh-preset-hotswitch` |
 
 ## 安装
@@ -34,6 +37,9 @@ dsh plugin --profile desktop add github:Dax233/dsh-provider-aliases
 dsh plugin --profile desktop add github:Dax233/dsh-delete-guard
 dsh plugin --profile desktop add github:Dax233/dsh-session-bridge
 dsh plugin --profile desktop add github:Dax233/dsh-preset-hotswitch
+dsh plugin --profile desktop add github:Dax233/dsh-swarm
+dsh plugin --profile desktop add github:Dax233/dsh-teamwork
+dsh plugin --profile desktop add github:Dax233/dsh-boost
 ```
 
 也可以直接在插件页添加对应 GitHub 地址；安装后重启 DSH Desktop。
