@@ -8,8 +8,8 @@ DeepSeek Harness（DSH）插件目录。每个插件维护在独立仓库中；�
 | --- | --- | --- |
 | [Outbound Proxy](https://github.com/Dax233/dsh-outbound-proxy) | 让 DSH 出站 HTTP(S) 走本机代理（Clash / mihomo 等），端口跟随启动环境，插件行可单独覆盖 | `dsh plugin --profile desktop add github:Dax233/dsh-outbound-proxy` |
 | [Desktop Notify](https://github.com/Dax233/dsh-desktop-notify) | Windows 原生通知：任务完成 / 需要提问 / 出错时弹 toast 并播放内置 ciallo 提示音 | `dsh plugin --profile desktop add github:Dax233/dsh-desktop-notify` |
-| [Agent Browser](https://github.com/guanhaisen/dsh-agent-browser)（第三方，MIT） | 驱动 DSH **内置**右侧栏浏览器（用户看到的同一个 tab）：`browser_tabs/read/act/screenshot/navigate/viewport/close/eval` 8 个工具；语义 ref、viewport 预设真实重排、可见性感知截图 + 借 tab 恢复、会话作用域 tab；Desktop only，Host 半 0 import（无端口/无 token/无文件写入），`enableEval` 默认关闭。本机 DSH 0.2.1-rc.3 实测其 14 套自测全过；0.2.1-rc.5 上 8 个 `browser_*` 冒烟通过（open/read/screenshot/viewport/close） | `dsh plugin --profile desktop add github:guanhaisen/dsh-agent-browser` |
-| [Sidebar Control](https://github.com/Dax233/dsh-sidebar-control)（MIT） | 侧栏 Agent **控制平面**（0.2.1）：一个 `sidebar` 工具（`status` 层级树 / `open` browser·file·terminal·guide / `focus` / `close` / `expand`）+ 系统提示概览（渐进披露：概览只列 tab 与 browser URL，`expand {mode:text|elements|html}` 才拉内容与后续工具）。浏览器内容委托 `dsh-agent-browser`（expand 直接取页面文本）；file 预览走 `dsh-resource://file/session/<sid>/<path>`（相对路径按会话工作目录解析）并可回读文本片段；terminal 只负责可见打开并指向 `terminal_*`（会话身份桥接留 v0.2）；`open {kind:"browser"}` 在委托前补回 DSH Host origin 的显式隔离拒绝；0.2.0 起所有动作支持 `sessionId` 指向其他会话（status 只读；open/focus/close 会临时切到该会话执行再切回，回执注明；file 相对路径按目标会话工作目录解析；expand 文件/终端跨会话可用；浏览器内容读取与其他会话的浏览器 tabId 复用受 adopted 插件会话作用域限制，会明确说明而不是误读）；0.2.1 起对「已显示过、侧栏 store 仍 live」的会话直接写入其 store（status 标 `live-store`），完全不切屏；冷会话首次操作仍会短暂切屏（实测 switch 129–161ms），回执给出耗时；`switchView:false` 可禁止切屏（改为明确报错）；为什么首次切屏在插件侧无法消除、以及需要的上游 API 见其 `docs/upstream-sidebar-store.md`。已在本机 desktop profile 真机验证（live HMR 与一次冷启动） | `dsh plugin --profile desktop add github:Dax233/dsh-sidebar-control` |
+| [Sidebar Browser Control](https://github.com/Dax233/dsh-sidebar-browser-control)（MIT） | 驱动 DSH **内置**右侧栏浏览器（用户看到的同一个 tab）：snapshot/click/type/scroll/screenshot、语义 ref、页内虚拟光标（不动用户真鼠标）、QA 动作（viewport/evaluate/metrics/theme 仿真/本地 preview）。**0.2.13 已适配 DSH 0.3.0-rc.2**：`sidebarRight.openTabs` 的 `tabId` 新形状（兼容旧 `id`）、不再调用只报告不展开的 `layout.openRightbar`；输入前保存/恢复聊天输入框焦点（webview 输入不再抢走 composer 焦点）；侧栏操作期间显示蓝色边框 + 单一切换钮「用户接管操作 / Agent 操作中 / 用户接管中」（接管后除 `status` 外的命令被拒，`status` 报告 `userTakeover:true`）；bridge 允许来源收紧为仅 `dsh-app://app`（去掉 opaque `null` origin）。前身为第三方 [dsh-agent-browser](https://github.com/guanhaisen/dsh-agent-browser)（MIT，0.1.0），本仓库在其基础上演进，165 项自测全过 | `dsh plugin --profile desktop add github:Dax233/dsh-sidebar-browser-control` |
+| [Sidebar Control](https://github.com/Dax233/dsh-sidebar-control)（MIT） | 侧栏 Agent **控制平面**（0.2.1）：一个 `sidebar` 工具（`status` 层级树 / `open` browser·file·terminal·guide / `focus` / `close` / `expand`）+ 系统提示概览（渐进披露：概览只列 tab 与 browser URL，`expand {mode:text|elements|html}` 才拉内容与后续工具）。浏览器内容委托 `dsh-sidebar-browser-control`（expand 直接取页面文本）；file 预览走 `dsh-resource://file/session/<sid>/<path>`（相对路径按会话工作目录解析）并可回读文本片段；terminal 只负责可见打开并指向 `terminal_*`（会话身份桥接留 v0.2）；`open {kind:"browser"}` 在委托前补回 DSH Host origin 的显式隔离拒绝；0.2.0 起所有动作支持 `sessionId` 指向其他会话（status 只读；open/focus/close 会临时切到该会话执行再切回，回执注明；file 相对路径按目标会话工作目录解析；expand 文件/终端跨会话可用；浏览器内容读取与其他会话的浏览器 tabId 复用受 adopted 插件会话作用域限制，会明确说明而不是误读）；0.2.1 起对「已显示过、侧栏 store 仍 live」的会话直接写入其 store（status 标 `live-store`），完全不切屏；冷会话首次操作仍会短暂切屏（实测 switch 129–161ms），回执给出耗时；`switchView:false` 可禁止切屏（改为明确报错）；为什么首次切屏在插件侧无法消除、以及需要的上游 API 见其 `docs/upstream-sidebar-store.md`。已在本机 desktop profile 真机验证（live HMR 与一次冷启动） | `dsh plugin --profile desktop add github:Dax233/dsh-sidebar-control` |
 | [Sidebar UX](https://github.com/Dax233/dsh-sidebar-ux) | 侧边栏增强（0.1.0）：右键会话/工作区行直接打开官方「…」菜单（复用宿主菜单，不复制），工作区菜单追加「在文件资源管理器中打开」（走宿主 `session.openWorkspacePath`），把会话拖进输入框插入真正的会话引用 chip（走官方 `insertReference` 通道，非裸文本） | `dsh plugin --profile desktop add github:Dax233/dsh-sidebar-ux` |
 | [Chrome Bridge](https://github.com/Dax233/dsh-chrome-bridge) | 控制真实 Chrome（0.1.36）：后台标签、DSH Agent 标签组 ACL、UIA refs、动作回执、console/network 日志、iframe 观测与点击；CDP 视口/配色仿真、fullPage/clip/元素截图、networkIdle best-effort（忽略长连接类型）、命令串行化；`status` 带扩展侧窗口/标签组真实状态并提供 `windowState`（disconnected/unknown/windowless/no-agent-group/ready）、`usableWindows`、`lastError` 与对应 hint（关窗后不再误报可用）；无窗口 `newTab` 自建 focused 窗口并把标签入组（Chrome 156 `focused:false` 窗口分组怪癖已重试修复），空 tabs 自动重试并给 worker 陈旧诊断；标签组实时查询复用、同窗口重复组合并、关窗 saved group 风险回执 ；closed shadow DOM 可定位（snapshot 影子救援 + `find` 结构检索返回 rect/ref，screenshot/upload/type 走 backendNodeId 兜底）；`chrome detachAll` + **turn 收尾自动 detach**（最后一个运行中的 turn 结束后清掉 chrome.debugger 会话，调试提示条不跨轮残留；`DSH_CHROME_BRIDGE_AUTO_DETACH=0` 可关，Host 断连时扩展也自行 detach） | `dsh plugin --profile desktop add github:Dax233/dsh-chrome-bridge` |
 | [Codex Bridge](https://github.com/Dax233/dsh-codex-bridge) | 桥接本机 Codex：线程清单 / 转录取读 / 无头投递任务 / goal 与活性监测（可对停滞线程补"继续"）；仓库另带离线 watch 告警脚本 | `dsh plugin --profile desktop add github:Dax233/dsh-codex-bridge` |
@@ -21,7 +21,7 @@ DeepSeek Harness（DSH）插件目录。每个插件维护在独立仓库中；�
 | [Boost](https://github.com/Dax233/dsh-boost) | `/boost` 多轮子代理编排技能手势（调研 → 编码 → 验证 → 汇报），纪律化门禁 + 技能幂等自安装，零端口/零面板；已实测 DSH **0.3.0-rc.1** | `dsh plugin --profile desktop add github:Dax233/dsh-boost` |
 | [Preset Hotswitch](https://github.com/Dax233/dsh-preset-hotswitch) | 会话内热切换 Agent 预设：绕过官方「仅空白会话可切换」限制（`agentPresets.recompose` + `agent-preset/selected`），下一请求生效、重启保持 | `dsh plugin --profile desktop add github:Dax233/dsh-preset-hotswitch` |
 
-> **DSH 0.3.0 注意**：0.3.0 起 `dsh-base` 在依赖里声明了 `@deepseek-ai/dsh-llm-pi-ai`，Provider Aliases 的同名覆盖包不再自动接管，需要在 profile 的 `cordis.patch.yml` 里禁用原行并按路径插入一份；迁移写法见 [升级文档](docs/upgrade-dsh-0.2.2-rc.1.md#9-增量022-rc5--030-rc1)。其余插件在 0.3.0-rc.1 下已逐个实测。
+> **DSH 0.3.0 注意**：0.3.0 起 `dsh-base` 在依赖里声明了 `@deepseek-ai/dsh-llm-pi-ai`，Provider Aliases 的同名覆盖包不再自动接管，需要在 profile 的 `cordis.patch.yml` 里禁用原行并按路径插入一份；迁移写法见 [升级文档](docs/upgrade-dsh-0.2.2-rc.1.md#9-增量022-rc5--030-rc1)。其余插件在 0.3.0-rc.1 下已逐个实测，0.3.0-rc.2 已整档案真机复验（含 sidebar-browser-control 0.2.13）；注意 0.3.0 起 profile 里钉版本的第三方包（如 rerun-turn / edit-turn / computer-use-win）需同步升级到声明接受 `^0.3.0-rc.1` 的版本，否则 bundle 会被版本门禁拒绝。
 
 ## 安装
 
@@ -30,7 +30,7 @@ DeepSeek Harness（DSH）插件目录。每个插件维护在独立仓库中；�
 ```sh
 dsh plugin --profile desktop add github:Dax233/dsh-outbound-proxy
 dsh plugin --profile desktop add github:Dax233/dsh-desktop-notify
-dsh plugin --profile desktop add github:guanhaisen/dsh-agent-browser
+dsh plugin --profile desktop add github:Dax233/dsh-sidebar-browser-control
 dsh plugin --profile desktop add github:Dax233/dsh-sidebar-control
 dsh plugin --profile desktop add github:Dax233/dsh-sidebar-ux
 dsh plugin --profile desktop add github:Dax233/dsh-chrome-bridge
@@ -75,13 +75,12 @@ node tools/verify-installed.mjs --profile <dir> --asar <app.asar>
 
 两套浏览器能力，按用途选：
 
-- **Agent Browser（`dsh-agent-browser`，主用，0.1.0）**：驱动 DSH **内置**右侧栏浏览器——用户看到的
-  就是 Agent 操作的同一个 tab，启动快、原生历史、keepMounted。8 个 `browser_*` 工具：
-  `browser_tabs`（含 mounted/loading/failed/unverified/carrier）、`browser_read`（text/elements/html，
-  elements 带稳定 ref）、`browser_act`（click/type/press/scroll/select/reload/wait，wait 支持
-  visible/attached/hidden 与 ignoreCache reload）、`browser_screenshot`（视口截图 + 预设尺寸）、
-  `browser_navigate`、`browser_viewport`（auto/phone/tablet/desktop/custom，真实重排 + 缩放显示）、
-  `browser_close`、`browser_eval`（默认因 `enableEval:false` 拒绝）。Desktop only，Host 半无 import。
+- **Sidebar Browser Control（`dsh-sidebar-browser-control`，主用，0.2.13）**：驱动 DSH **内置**右侧栏
+  浏览器——用户看到的就是 Agent 操作的同一个 tab，启动快、原生历史、keepMounted。snapshot/click/
+  type/scroll/screenshot 带语义 ref 与页内虚拟光标；QA 动作：`viewport`（真实重排）、`evaluate`、
+  `metrics`、`emulate {colorScheme}`、`setContent`、`preview`（本地目录 tokenized 127.0.0.1 服务）、
+  `qa`（宽×主题矩阵）。0.2.13 起输入前后保存/恢复聊天输入框焦点，侧栏有蓝色操作边框与
+  「用户接管操作 / 归还给 Agent」单一切换钮（接管后仅 `status` 可用）。Desktop only，Host 半无 import。
 - **Chrome Bridge（0.1.30+）**：真实 Chrome 标签页上的 CDP 仿真：`emulate
   {width,height,deviceScaleFactor,mobile,colorScheme}`、`screenshot {fullPage,clip,ref,format,quality}`
   （fullPage 临时拉高仿真视口再截，不用会挂死的 captureBeyondViewport）、`wait {networkIdle}`
